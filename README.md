@@ -6,6 +6,8 @@ Planifie tes soupers, cuisine étape par étape et regroupe ton épicerie par ra
 
 ## Planifier
 
+Combine une protéine et un féculent ou touche **Pas à pas illustrés**. Les déclinaisons par protéine sont désactivées par défaut dans Explorer. Télécharge le PDF depuis Épicerie pour conserver les quantités à acheter et à utiliser.
+
 1. Ajuste les portions, puis ouvre **Mes protéines** pour choisir le nombre de repas.
 2. Ajoute des plats ou utilise **Compléter ma semaine**. Le calcul favorise les ingrédients partagés et les formats économiques. Retire une recette depuis **Mon menu**.
 3. Dans **Épicerie**, coche ce que tu as déjà, ajuste les prix par format et partage les achats restants.
@@ -13,10 +15,10 @@ Planifie tes soupers, cuisine étape par étape et regroupe ton épicerie par ra
 
 ## Catalogue
 
-Les 2 180 fiches intégrées et leurs illustrations ont été générées avec l’aide de l’IA. Le catalogue comprend 80 fiches individuelles et 100 préparations déclinées pour 21 protéines avec leur cuisson et leur assaisonnement. Les images illustratives peuvent différer du résultat. Les recettes couvrent plusieurs traditions culinaires et n’ont pas été testées en cuisine. Les prix en dollars canadiens sont indicatifs. Vérifie les allergènes et les [températures de cuisson](https://www.canada.ca/fr/sante-canada/services/conseils-generaux-salubrite/temperatures-securitaires-cuisson-interne.html).
+Les 2 216 fiches intégrées et leurs illustrations ont été générées avec l’aide de l’IA. Le catalogue comprend 116 fiches individuelles, dont 6 avec cinq étapes illustrées, et 100 préparations déclinées pour 21 protéines avec leur cuisson et leur assaisonnement. Les images illustratives peuvent différer du résultat. Les recettes couvrent plusieurs traditions culinaires et n’ont pas été testées en cuisine. Les prix en dollars canadiens sont indicatifs. Vérifie les allergènes et les [températures de cuisson](https://www.canada.ca/fr/sante-canada/services/conseils-generaux-salubrite/temperatures-securitaires-cuisson-interne.html).
 
 Le répertoire Web contient des liens externes, dont des intitulés dérivés des adresses. La disponibilité des pages peut changer. Les photos et les instructions des éditeurs restent sur leurs sites. Pour intégrer une recette externe, enregistre le lien et vérifie les quantités, les unités et les formats dans ton carnet.
 
 ## Développement
 
-Site statique servi depuis la racine de main sur GitHub Pages. Les fiches se trouvent dans recettes.js et cuisine.js, les liens dans liens.js et la logique dans index.html. Le service worker sw.js conserve les ressources locales. Modifie sa version à chaque mise à jour des fichiers en cache.
+Site statique servi depuis la racine de main sur GitHub Pages. Les fiches se trouvent dans index.html, recettes.js et cuisine.js, les liens dans liens.js et la logique dans index.html. Le service worker sw.js conserve les ressources locales. Modifie sa version à chaque mise à jour des fichiers en cache.

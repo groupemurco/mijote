@@ -1,4 +1,4 @@
-const cacheName='mijote-2026-12-v5'
-self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./','./index.html','./liens.js','./cuisine.js','./vedette.jpg','./recettes.js','./icon.png','./large.png','./manifest.webmanifest',...Array.from({length:5},(_,i)=>'./plat'+i+'.jpg')])).then(()=>self.skipWaiting())))
+const cacheName='mijote-2026-12-v6'
+self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./','./index.html','./liens.js','./cuisine.js','./vedette.jpg','./art.jpg','./stepsArt.jpg','./viet.jpg','./chef0.jpg','./chef1.jpg','./chef2.jpg','./chef3.jpg','./recettes.js','./icon.png','./large.png','./manifest.webmanifest',...Array.from({length:5},(_,i)=>'./plat'+i+'.jpg')])).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mijote-')&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&e.request.url.startsWith(self.registration.scope))e.respondWith(caches.open(cacheName).then(async c=>(await c.match(e.request))||fetch(e.request).then(res=>{if(res.ok&&e.request.url.match(/repas[0-9]+[.]jpg$/))c.put(e.request,res.clone());return res})))})
