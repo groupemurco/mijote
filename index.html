@@ -1,0 +1,146 @@
+<!doctype html><html lang=fr-CA><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Mijoté · Mes soupers</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#173e32;font:15px/1.45 system-ui}header,.row,nav,.chips{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row,header{justify-content:space-between}header{padding:18px 5%;border-bottom:1px solid #dedfd4;background:#fffef9}strong,h1,h2,h3{font-family:Georgia;letter-spacing:-.04em;line-height:1.08;margin:0}strong{font-size:36px;font-style:italic}i,.hot{color:#cb4824}button,input,select{border:1px solid #dedfd4;border-radius:24px;padding:10px 15px;background:white;font:inherit;color:inherit;max-width:100%}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:#dd562c;transform:translateY(-1px)}.on,.cta{background:#173e32;color:white;border-color:transparent}.cta{background:#ce4922}main{max-width:1500px;margin:auto;padding:38px 5%}h1{font-size:clamp(36px,4vw,62px)}h2{font-size:28px}h3{font-size:23px}small,.muted{color:#596f63}small{font-size:13px}.layout{display:grid;grid-template-columns:270px 1fr;gap:32px;margin-top:30px}aside,article,.box,dialog{background:white;border:1px solid #e2e3da;border-radius:21px;padding:20px}aside{align-self:start;background:#edf1e5}aside .row{margin:14px 0;font-size:14px}aside button,.round{padding:0;width:31px;height:31px;font-size:19px}hr{border:0;border-top:1px solid #d7ddd2;margin:20px 0}.wide{width:100%;height:auto;padding:12px;font-size:14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;margin:22px 0}article{padding:0;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:.2s}article:hover{box-shadow:0 8px 24px #173e3217;transform:translateY(-3px)}.photo{aspect-ratio:1.32;background:none no-repeat;background-size:400% auto;position:relative;background-color:#ddd}.heart{position:absolute;right:12px;top:12px;font-size:23px;padding:0;width:38px;height:38px}.pad{padding:17px;display:flex;flex-direction:column;gap:10px;flex:1}.pad .row{margin-top:auto}.tag{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:800;color:#b64322}.chips{margin:16px 0}.box{margin:16px 0}dialog{width:640px;color:inherit;max-height:90dvh}dialog::backdrop{background:#102a22aa}dialog .photo{aspect-ratio:1.9;border-radius:14px;margin:12px 0}label{display:block;padding:9px 0;border-bottom:1px solid #eee}input[type=checkbox]{accent-color:#164633;width:19px;height:19px;vertical-align:middle}label:has(:checked){opacity:.6;text-decoration:line-through}progress{width:100%;accent-color:#cf4921}section{min-width:0}.step{font-size:21px;line-height:1.6}p{margin:10px 0}button:disabled{opacity:.45;cursor:default}
+@media(max-width:1150px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:800px){.layout{display:block}aside{margin-bottom:22px}main{padding-top:22px}nav{gap:4px}nav button{font-size:12px;padding:9px}header{justify-content:center}}@media(max-width:540px){.grid{grid-template-columns:1fr}}@media print{header,button,select{display:none}.box{break-inside:avoid}}
+body{font-size:16px;background:#faf9f5}main{padding-top:28px}.layout{gap:24px;margin-top:18px}.chips{margin:0 0 12px;gap:7px}.chips button,.chips select{padding:9px 13px}.chips input{flex:1;min-width:175px}.grid{margin-top:12px}.photo{overflow:hidden;isolation:isolate}.photo:before{content:"";position:absolute;top:50%;left:50%;width:412%;aspect-ratio:1;transform:translate(calc(-12.5% - var(--x)*25%),calc(-12.5% - var(--y)*25%));background-size:cover;background-image:var(--photo);z-index:-1}.sheet0{--photo:url(plat0.jpg)}.sheet1{--photo:url(plat1.jpg)}.sheet2{--photo:url(plat2.jpg)}.sheet3{--photo:url(plat3.jpg)}.sheet4{--photo:url(plat4.jpg)}.sheet-1{background:#f8dea7;padding:28px}.pad h3{font-size:24px;line-height:1.14}.pad small{font-size:14px}.pad{gap:8px}aside button{height:34px;width:34px}aside .row{gap:4px}aside{padding:16px}aside small{max-width:78%}.tag{font-size:12px}textarea{width:100%;font:inherit;border-radius:12px;padding:12px}a{color:#16573b}dialog{line-height:1.6}dialog h2{margin:12px 0}dialog .photo{aspect-ratio:1.36}dialog::backdrop{backdrop-filter:blur(5px)}.box input{font-size:16px}button:focus-visible{outline:3px solid #ed913b}#undo{bottom:76px!important}
+@media(max-width:800px){header{justify-content:space-between;padding:12px 5%}strong{font-size:32px}nav{position:fixed;bottom:0;left:0;width:100%;z-index:8;justify-content:space-evenly;background:#fffef9;padding:10px 3px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #173e3212}nav button{font-size:14px}main{padding-bottom:110px}aside{padding:12px 16px}aside:not(.expanded)>*:not(.wide):not(h3):not(.row){display:none}aside .row{margin:7px 0}aside h3{font-size:21px}aside .wide{padding:8px}.chips{flex-wrap:nowrap;overflow:auto;scrollbar-width:none}.chips>*{flex-shrink:0}.chips:has(input){display:grid;grid-template-columns:1fr 1fr}.chips input{grid-column:1/3}.chips select{width:100%;min-width:0;font-size:14px}.chips:has(.cta){flex-wrap:wrap}.chips .cta{width:100%}dialog{width:96%;max-width:none;padding:16px}dialog .row{gap:6px}.layout{display:flex;flex-direction:column;gap:0}aside{width:100%}section{width:100%}article .photo{aspect-ratio:1.55}aside details .row{display:flex}aside:not(.expanded)>details{display:block!important}aside details[open] summary{margin-bottom:10px}.pad .row button{min-height:43px}h1{font-size:32px}.tag{font-size:12px}main>.row select{font-size:14px;padding:9px}aside .row button{width:38px;height:38px}.grid{gap:16px}}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#173e32"><link rel="apple-touch-icon" href="icon.png"><header><strong>Mijoté<i>.</i></strong><nav id=nav></nav><span id=budget></span></header><main id=app></main><dialog id=d></dialog>
+<script src="liens.js"></script><script src="recettes.js"></script><script>
+const P='Bœuf haché|Poulet|Saumon|Steak|Filet de porc|Truite|Poisson blanc|Crevettes|Dinde hachée|Porc haché|Agneau haché|Tofu ferme|Pois chiches cuits|Haut de cuisse désossé|Escalope de veau|Tempeh|Morue|Aiglefin|Thon en conserve|Lentilles corail sèches'.split('|')
+let db={},groups=['Protéines','Fruits et légumes','Pain et féculents','Produits frais','Sauces et conserves','Épices et essentiels']
+function add(g,str){str.split('|').forEach(v=>{let [k,n,u,q,c]=v.split(':');db[k]=[n,u,+q,+c,g]})}
+P.forEach((n,i)=>db[i]=[i==1?'Poitrine de poulet':n,'g',[450,450,340,400,500,340,400,400,450,450,450,400,300,500,400,240,400,400,120,300][i],[8,9,12,14,8,11,9,10,8,6,11,4,2,8,13,5,10,9,2,2][i],0])
+add(1,'cori:Coriandre:g:50:2|pers:Persil:g:60:2|basil:Basilic:g:30:3|dill:Aneth:g:30:2.5|mint:Menthe:g:30:3|lime:Lime:un.:1:.8|lem:Citron:un.:1:1|ail:Ail:gousse(s):10:1|ging:Gingembre:g:100:1.5|pat:Pommes de terre:g:1000:3|bro:Brocoli:g:350:3|car:Carottes:g:900:3|con:Concombre:g:300:2|tom:Tomates:g:150:1|ch:Chou rouge:g:800:4|po:Poivron:g:160:2|epi:Bébés épinards:g:140:4|on:Oignon rouge:un.:1:1|bean:Haricots verts:g:350:4|av:Avocat:un.:1:2')
+add(2,'riz:Riz jasmin:g:900:5|cos:Couscous instantané:g:500:4|spa:Spaghettis:g:450:2|pita:Pitas:un.:6:4|bag:Demi-baguette:un.:2:3|tac:Petites tortillas:un.:10:4|nou:Nouilles de riz:g:400:4|quin:Quinoa:g:450:6|naan:Pains naan:un.:4:4|orzo:Orzo:g:450:3')
+add(3,'yog:Yogourt grec nature:g:500:5|par:Parmesan:g:150:7|feta:Feta:g:200:6|cream:Crème 15 %:ml:473:5')
+add(4,'soy:Sauce soya:ml:450:4|map:Sirop d’érable:ml:540:9|pass:Coulis de tomates:ml:680:4|coco:Lait de coco:ml:400:3|mayo:Mayonnaise:ml:450:5|dij:Moutarde de Dijon:ml:250:4|pea:Beurre d’arachide:g:500:5|hot:Sriracha:ml:450:6|pes:Pesto:g:180:5|tah:Tahini:g:400:7|bbq:Sauce BBQ:ml:425:4|hon:Miel:ml:375:6')
+add(5,'oil:Huile végétale:ml:950:7|sal:Sel:g:500:2|pep:Poivre moulu:g:50:4|cum:Cumin moulu:g:40:4|pap:Paprika fumé:g:45:4|cur:Cari en poudre:g:45:4|ore:Origan séché:g:25:3|vin:Vinaigre de riz:ml:450:4|ses:Graines de sésame:g:100:4|gar:Garam masala:g:50:5|sum:Sumac:g:50:5')
+add(1,'xlet:Laitue romaine:g:350:3|xgreen:Oignons verts:g:90:1.5|xapple:Pomme:un.:1:1|xaub:Aubergine:g:400:3')
+add(2,'xbun:Pains à hamburger:un.:8:4.5|xpank:Chapelure panko:g:227:3|xfl:Farine tout usage:g:1000:3|xpuff:Pâte feuilletée décongelée:g:400:6|xpol:Polenta instantanée:g:500:5|xwrap:Pâtes rondes à dumplings:un.:40:4|xbread:Pain de campagne tranché:tranche(s):16:5')
+add(3,'xegg:Œufs:un.:12:5|xmilk:Lait:ml:1000:3|xbut:Beurre non salé:g:454:7|xched:Cheddar:g:400:7|xmoz:Mozzarella:g:320:6|xbacon:Bacon:g:375:7')
+add(4,'xcorn:Maïs en grains égoutté:g:250:2|xcreamed:Maïs en crème:ml:398:2.5|xpick:Cornichons à l’aneth:g:500:4|xbroth:Bouillon de poulet réduit en sel:ml:900:3|xcap:Câpres égouttées:g:100:4|xveg:Bouillon de légumes:ml:900:3')
+add(5,'xcin:Cannelle moulue:g:40:3|xnut:Arachides grillées:g:200:4')
+add(1,'zshi:Shiitakés frais:g:170:5|zlai:Laitue Boston:g:250:3|zpois:Petits pois surgelés:g:500:4')
+add(2,'zram:Nouilles ramen sèches:g:300:4|zgau:Gaufres surgelées:un.:8:5|zlas:Lasagnes à cuisson directe:g:375:4|zsur:Riz à sushi:g:900:7|zpen:Pennes:g:450:2|zbom:Riz bomba:g:500:7|zgal:Feuilles de riz:un.:30:4')
+add(3,'zric:Ricotta:g:475:6|zhou:Houmous:g:227:4')
+add(4,'zred:Haricots rouges cuits égouttés:g:250:2|zgo:Gochujang:g:200:5|znor:Feuilles de nori:un.:10:5|zwas:Wasabi en pâte:g:43:4|zmar:Gingembre mariné:g:100:3|zmis:Pâte de miso blanc:g:300:6|zwak:Wakamé séché:g:40:5')
+add(5,'zsu:Sucre:g:1000:3|zsaf:Safran en filaments:dose(s) de 0,1 g:1:3|zama:Amandes effilées:g:100:4')
+add(1,'wbean:Germes de haricot mungo:g:340:3|wchi:Piment fort frais:un.:1:0.7|wthy:Thym frais:g:20:2.5|wzuc:Courgette:g:200:1.8|wlemon:Citronnelle fraîche:tige(s):2:2.5|wgal:Galanga frais:g:100:4|wmak:Feuilles de combava:feuille(s):20:3')
+add(2,'wbas:Riz basmati:g:900:6|wbul:Boulgour fin:g:500:4|wflat:Pâte à pizza crue:g:450:4|wemp:Disques de pâte à empanadas:un.:12:6|wmuf:Muffins anglais:un.:6:4|wverm:Vermicelles de riz:g:400:4|winj:Injeras:un.:5:8')
+add(3,'whol:Sauce hollandaise prête à servir:ml:250:5')
+add(4,'wtam:Purée de tamarin non concentrée:g:200:4|wfish:Sauce de poisson:ml:300:5|wol:Olives vertes dénoyautées:g:250:5|wle:Citron confit au sel:g:200:6|wdou:Doubanjiang aux fèves fermentées:g:200:5|wjam:Pâte de piment thaïe nam prik pao:g:200:6')
+add(5,'wtur:Curcuma moulu:g:45:3|wsp:Piment de la Jamaïque moulu:g:35:4|wpin:Noix de pin:g:100:10|wsc:Poivre du Sichuan:g:40:5|wber:Mélange berbéré:g:50:5|wden:Huile de palme rouge dendê:ml:250:7')
+add(1,'vcour:Courgette:g:200:2|vchou:Chou vert:g:1200:4|vroq:Roquette:g:142:4|vcur:Feuilles de cari fraîches:g:30:3|vchi:Piment rouge frais:un.:1:1')
+add(2,'vfr:Frites surgelées:g:750:5|vpal:Pommes de terre en bâtonnets croustillants:g:150:4')
+add(4,'vol:Olives noires dénoyautées:g:200:4|vpois:Sauce de poisson:ml:200:5|vbl:Haricots blancs cuits égouttés:g:250:2|vlent:Lentilles vertes cuites égouttées:g:300:2|vpet:Petits oignons frits croustillants:g:100:4|vkec:Sauce soya sucrée kecap manis:ml:300:5')
+add(5,'vpep:Poivre noir en grains:g:50:5|vmou:Graines de moutarde noire:g:75:4|vtur:Curcuma moulu:g:50:4|vcinq:Cinq-épices chinois:g:40:5|vhuile:Huile de sésame grillé:ml:150:6')
+P.push('Pilons de poulet')
+db[20]=['Pilons de poulet','g',800,9,0];db[19]=['Lentilles corail sèches','g',900,5,0]
+add(1,'mang:Mangue:g:300:2.5|eda:Edamames écossés:g:400:4')
+add(5,'amid:Fécule de maïs:g:450:4')
+const bases=[...new Set(book.map(r=>r.country))].sort((a,b)=>a.localeCompare(b,'fr')).map(x=>[x])
+
+const fresh=()=>({custom:[],n:2,q:P.map((_,i)=>[2,2,1][i]||0),menu:[],fav:[],have:{},got:{},prices:{},done:[]})
+let s=fresh();try{s=JSON.parse(localStorage.mijote2)||s}catch{}
+let tab=0,p=-1,limit=12,query='',sort=0,only=false,all=false,filter=-1
+const sum=a=>a.reduce((x,y)=>x+y,0),money=x=>x.toFixed(2).replace('.',',')+' $',qty=x=>(+x.toFixed(2)).toString().replace('.',','),price=k=>s.prices[k]??db[k][3],keys=Object.keys
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+function installRecipe(c){
+let ing={[c.a]:c.g}
+for(let v of c.rows){let [name,amount,unit,pack,price]=v
+let k=Object.keys(db).find(k=>db[k][0].toLowerCase()==name.toLowerCase()&&db[k][1]==unit)
+if(!k){k='u'+Object.keys(db).length;db[k]=[name,unit,pack,price,4]}
+ing[k]=(ing[k]||0)+amount}
+book.push({...c,ing,country:'Mon carnet',pic:-1})}
+s.custom.forEach(installRecipe)
+function make(id){let raw=book.find(r=>r.id===id),ing={}
+for(let k in raw.ing)ing[k]=raw.ing[k]*s.n/(raw.serves||2)
+return {...raw,ing,cost:sum(keys(ing).map(k=>ing[k]/db[k][2]*price(k)))}}
+function sourceLink(r){return r.link?'<p><a target=_blank rel=noopener href="'+esc(r.link)+'">Ouvrir la recette originale ↗</a></p>':''}
+const pubs=['Ricardo','Chef Cuisto','Goodfood','Allrecipes','Budget Bytes','HelloFresh Canada']
+function sources(){show(`<h2>Ailleurs sur le Web</h2><p>${web.length} liens vers les sites de cuisine. Ouvre la fiche originale pour les photos, les quantités et les étapes. Les menus de Goodfood changent selon la semaine.</p><div class=chips><input id=websearch placeholder="Pâté chinois, poulet…" oninput="directory()"><select id=publisher onchange="directory()"><option value=-1>Tous les sites</option>${pubs.map((v,i)=>'<option value='+i+'>'+v+'</option>').join('')}</select></div><a target=_blank rel=noopener href="https://www.makegoodfood.ca/fr-CA/recipes">Menu de Goodfood ↗</a><div id=directory></div>`)
+document.getElementById('websearch').value=query||(p>=0?P[p]:'');directory()}
+function directory(max=20){
+let norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('œ','oe').toLowerCase()
+let word=norm(document.getElementById('websearch').value),pub=+document.getElementById('publisher').value
+let a=web.map(([n,url,t],i)=>({n,url,t,i})).filter(x=>(pub<0||x.n==pub)&&word.split(' ').every(w=>norm(x.t+' '+x.url).replace(/chicken/g,'poulet chicken').replace(/beef/g,'boeuf beef').replace(/salmon/g,'saumon salmon').replace(/pork/g,'porc pork').replace(/shrimp/g,'crevettes shrimp').includes(w)))
+document.getElementById('directory').innerHTML='<p>'+a.length+' résultats</p>'+a.slice(0,max).map(({n,url,t,i})=>'<hr><small>'+pubs[n]+'</small><p><a rel=noopener target=_blank href="'+esc(url)+'">'+esc(t)+' ↗</a></p>'+btn('Ajouter au carnet','fromWeb('+i+')')).join('')+(a.length>max?btn('Afficher plus','directory('+(max+20)+')'):'')}
+function fromWeb(i){importer();let f=document.getElementById('personal');f.elements.title.value=web[i][2];f.elements.link.value=web[i][1]}
+function parseRows(){
+let f=document.getElementById('personal'),lines=f.elements.rows.value.trim().split('\n'),norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/s$/,'')
+let parsed=lines.map(line=>{
+if(line.includes('|'))return line
+let m=line.trim().replace(/^(\d+)\s*\((\d+)\s*(g|ml)\)/,'$2 $3').match(/^([0-9.,]+)\s*(kg|g|ml|l|un\.)?\s+(?:de |d’|d')?(.+)$/i)
+if(!m)return line
+let u=(m[2]||'un.').toLowerCase(),q=+m[1].replace(',','.'),n=m[3].split(',')[0].trim()
+if(u=='kg'||u=='l'){u=u=='kg'?'g':'ml';q*=1000}
+let entry=Object.values(db).find(x=>norm(x[0])==norm(n)&&x[1]==u)
+return [entry?.[0]||n,q,u,entry?.[2]||q,entry?.[3]??''].join(' | ')})
+f.elements.rows.value=parsed.join('\n');document.getElementById('warn').textContent='Vérifie les lignes. Complète le prix manquant à droite et retire la protéine principale déjà saisie.'}
+function randomPicks(){let ids=book.filter(r=>!s.menu.includes(r.id)&&r.pic>=0).map(x=>x.id);let chosen=[];while(ids.length&&chosen.length<3)chosen.push(make(ids.splice(Math.floor(Math.random()*ids.length),1)[0]));show('<h2>Trois idées pour ce soir</h2><p>Choisis une photo pour lire la fiche.</p>'+btn('Trois autres idées','randomPicks()','on')+'<div style="display:grid;gap:15px;margin-top:12px">'+chosen.map(card).join('')+'</div>')}
+function importer(){
+show(`<h2>Mon carnet</h2><p>Ces données restent sur ton appareil. Saisis les quantités de la recette originale.</p><form id=personal>
+<label>Nom du plat <input name=title required maxlength=90></label>
+<label>Lien de la recette <input name=link type=url required pattern="https://.+" placeholder="https://…"></label>
+<label>Portions <input name=n type=number required min=1 max=100 value=2></label>
+<label>Durée en minutes <input name=mins type=number required min=1 value=30></label>
+<label>Protéine <select name=protein>${P.map((n,i)=>'<option value='+i+'>'+n+'</option>').join('')}</select></label>
+<label>Poids de cette protéine en g <input name=g type=number required min=1 value=300></label>
+<p>Colle les autres ingrédients, un par ligne. Ex. 200 g de carottes</p><small>Nom, quantité, unité, format vendu, prix du format. Sépare les champs avec | et utilise un point pour les décimales. Les ingrédients du catalogue reprennent leur prix existant.</small>
+<textarea required name=rows rows=5 placeholder="Carottes | 200 | g | 900 | 3&#10;Lime | 1 | un. | 1 | 0.80"></textarea>
+<button type=button onclick="parseRows()">Analyser les lignes copiées</button><p id=warn class=hot></p><button class=cta>Enregistrer et ajouter au menu</button></form>`)
+document.getElementById('personal').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),rows=[]
+for(let line of f.rows.trim().split('\n')){let [n,q,u,k,v]=line.split('|').map(x=>x.trim())
+if(!n||!u||!(+q>0)||!(+k>0)||!v||!(+v>=0)||![q,k,v].every(x=>Number.isFinite(+x))){document.getElementById('warn').textContent='Vérifie la ligne '+(rows.length+1)+' et ses cinq champs.';return}
+rows.push([esc(n),+q,esc(u),+k,+v])}
+let c={title:esc(f.title),mins:+f.mins,serves:+f.n,a:+f.protein,g:+f.g,rows,link:f.link,id:'perso'+Date.now(),steps:Array(5).fill('Consulte les instructions du site original.')}
+s.custom.push(c);installRecipe(c);s.fav.push(c.id);tab=1;pick(c.id)}}
+function fillWeek(){remember();for(let a=0;a<P.length;a++)while(count(a)<s.q[a]){
+let o=totals(),opts=book.filter(r=>r.a===a&&!s.menu.includes(r.id)).map(r=>make(r.id));if(!opts.length)break
+let score=r=>bill(totals([...s.menu,r.id]))-bill(o)-sum(keys(r.ing).map(k=>o[k]&&db[k][4]===1?3:0))
+opts.sort((a,b)=>score(a)-score(b));s.menu.push(opts[0].id)}
+tab=1;render();scrollTo(0,0)}
+function totals(list=s.menu){let obj={};for(let id of list){let r=make(id);for(let k in r.ing)obj[k]=(obj[k]||0)+r.ing[k]}return obj}
+const packs=(k,v)=>Math.ceil(v/db[k][2]),bill=o=>sum(keys(o).map(k=>s.have[k]?0:packs(k,o[k])*price(k))),count=a=>s.menu.filter(id=>make(id).a==a).length
+function steps(r){if(r.link)return [];return r.steps.map((v,i)=>['Étape '+(i+1),v])}
+const btn=(t,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+t+'</button>',toggle=(l,x)=>l.includes(x)?l.splice(l.indexOf(x),1):l.push(x)
+let previous
+function remember(){previous=JSON.stringify(s)}
+function undo(){if(previous){s=JSON.parse(previous);previous=null;p=Math.max(0,s.q.findIndex(Boolean));reset()}}
+function change(a,v){if(s.q[a]+v<0||s.q[a]+v>book.filter(r=>r.a==a).length)return;remember();if(s.q[a]+v<count(a)){let id=s.menu.filter(x=>make(x).a==a).pop();s.menu.splice(s.menu.indexOf(id),1);s.done=s.done.filter(x=>x!=id)}s.q[a]+=v;p=s.q[a]?a:Math.max(0,s.q.findIndex(Boolean));reset()}
+function reset(){query='';filter=-1;limit=9;only=false;render()}
+function pick(id){remember();let a=make(id).a;if(!s.menu.includes(id)&&count(a)>=s.q[a])s.q[a]++;toggle(s.menu,id);if(!s.menu.includes(id))s.done=s.done.filter(x=>x!=id);d.close();render()}
+function photo(r){let i=r.pic,x=i%4,y=Math.floor(i%16/4);return '<div class="photo sheet'+Math.floor(i/16)+'" style="--x:'+x+';--y:'+y+'">'+(i<0?'<h2>Mon carnet</h2>':'')+btn(s.fav.includes(r.id)?'♥':'♡',`event.stopPropagation();toggle(s.fav,'${r.id}');render();if(d.open)detail('${r.id}')`,'heart hot')+'</div>'}
+function action(r){return btn(s.menu.includes(r.id)?'✓ Retirer':count(r.a)>=s.q[r.a]?'+ Un souper':'+ Ajouter',`event.stopPropagation();pick('${r.id}')`,s.menu.includes(r.id)?'':'on')}
+function card(r){return `<article tabindex=0 onkeydown="if(event.key==='Enter'&&event.target===this)this.click()" onclick="detail('${r.id}')">${photo(r)}<div class=pad><div class=tag>${r.country} · ${P[r.a]} · ${r.mins} min</div><h3>${r.title}</h3><small>${keys(r.ing).slice(1,5).map(k=>db[k][0]).join(' · ')}</small>${r.match?.length?'<small class=hot>En commun · '+r.match.slice(0,3).map(k=>db[k][0]).join(', ')+'</small>':''}<div class=row><b>${money(r.cost/s.n)} <small>/ pers.</small></b>${tab==1?btn(r.link?'Source':s.done.includes(r.id)?'✓ Cuisiné':'Cuisiner',`event.stopPropagation();detail('${r.id}',0)`,'cta')+action(r):action(r)}</div>${r.extra!=null?'<small>+'+money(r.extra)+' au panier</small>':''}</div></article>`}
+function show(html){d.innerHTML='<div class=row><b>Mijoté.</b>'+btn('Fermer ×','d.close()')+'</div>'+html;if(!d.open)d.showModal();d.scrollTop=0}
+function detail(id,j=-1){if(make(id).link)j=-1;let r=make(id),st=steps(r),go=i=>`detail('${id}',${i})`,items=keys(r.ing).map(k=>`<p>${qty(r.ing[k])} ${db[k][1]} · ${db[k][0]}</p>`).join('')
+show((j<0?photo(r):'')+`<h2>${r.title}</h2><p>${s.n} portions · ≈ ${r.mins} min · ${money(r.cost)} au total</p>`+(j<0?sourceLink(r)+'<div class=row>'+action(r)+(r.link?'':btn('Mode cuisine →',go(0),'cta'))+'</div><hr><h3>Ingrédients</h3>'+items+st.map(([t,v],i)=>'<hr><h3>'+t+'</h3><p>'+v+'</p>').join(''):'<progress max=5 value='+(j+1)+'></progress><p>Étape '+(j+1)+' sur 5</p><h2>'+st[j][0]+'</h2><p class=step>'+st[j][1]+'</p><details><summary>Ingrédients</summary>'+items+'</details><hr><div class=row>'+btn('← Retour',go(j-1))+(j<4?btn('Suivant →',go(j+1),'cta'):btn('Terminer',`if(s.menu.includes('${id}')&&!s.done.includes('${id}'))s.done.push('${id}');d.close();render()`,'cta'))+'</div>'))}
+function results(){
+let o=totals(),base=bill(o),list=[],norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+let ids=book.filter(r=>p<0||r.a==p).map(x=>x.id)
+for(let id of new Set(only?s.fav:ids)){
+let r=make(id);if(filter>=0&&r.country!=bases[filter][0]||!norm(r.country+' '+P[r.a]+' '+r.title+' '+keys(r.ing).map(k=>db[k][0]).join(' ')).includes(norm(query)))continue
+if(!s.menu.includes(id)){
+r.match=keys(r.ing).filter(k=>o[k]&&db[k][4]>0&&!['oil','sal','pep'].includes(k)).sort((a,b)=>db[a][4]-db[b][4])
+r.score=sum(r.match.map(k=>db[k][4]==1?3:1))
+r.extra=bill(totals([...s.menu,id]))-base}
+list.push(r)}
+if(sort)list.sort((a,b)=>sort==1?a.cost-b.cost:sort==2?a.mins-b.mins:sort==3?(a.extra??Infinity)-(b.extra??Infinity):(b.score||0)-(a.score||0))
+document.getElementById('hits').innerHTML='<small>'+list.length+' recettes · Inspirations du monde</small><div class=grid>'+list.slice(0,limit).map(card).join('')+'</div>'+(limit<list.length?btn('Voir plus','limit+=12;results()','wide'):list.length?'':'Aucun résultat. Essaie un autre ingrédient.')}
+function side(){return `<aside><details ${all||innerWidth>800?"open":""}><summary style="cursor:pointer;font-weight:750">Mes protéines · ${sum(s.q)} soupers</summary><p class=muted>Combien de soupers par protéine?</p>${P.map((n,i)=>s.q[i]||all?`<div class=row><b>${n}</b><span>${btn('−','change('+i+',-1)')} &nbsp;${s.q[i]}&nbsp; ${s.q[i]>=book.filter(r=>r.a==i).length?'<button disabled>+</button>':btn('+','change('+i+',1)')}</span></div>`:'').join('')}${btn(all?'Réduire la liste':'+ Autres protéines','all=!all;render()','wide')}<small>Quand tous les plats sont choisis, − retire le dernier. Le + se désactive à la limite du catalogue.</small><hr><div class=row><b>Ma semaine</b>${s.menu.length} / ${sum(s.q)}</div><progress max=${sum(s.q)||1} value=${s.menu.length}></progress>${s.menu.map(id=>`<div class=row><small>${make(id).title}</small>${btn('×',"pick('"+id+"')")}</div>`).join('')}<p>${btn('Voir mon menu →','tab=1;render()','wide on')}</p>${btn('Nouvelle semaine','restart()','wide')}</details></aside>`}
+function restart(){if(confirm('Effacer le menu, les quantités de soupers et les achats cochés? Tes favoris, tes prix et tes provisions seront conservés.')){remember();s={...fresh(),custom:s.custom,q:P.map(()=>0),n:s.n,fav:s.fav,have:s.have,prices:s.prices};all=true;tab=0;reset()}}
+async function shareList(){let o=totals(),text='Mijoté · Épicerie\n'+keys(o).filter(k=>!s.have[k]&&!s.got[k]).map(k=>'□ '+db[k][0]+' · '+packs(k,o[k])+' × '+db[k][2]+' '+db[k][1]).join('\n');try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);show('<p>Liste copiée.</p>')}}catch(e){if(e.name!='AbortError')show('<textarea rows=10>'+esc(text)+'</textarea>')}}
+function shopping(o){let left=keys(o).filter(k=>!s.have[k]&&!s.got[k])
+return `<div class=box><div class=row><h2>${money(bill(o))} à la caisse</h2>${btn('Partager','shareList()')+btn('Imprimer','window.print()')}</div><p>${left.length} articles à prendre · ${money(bill(Object.fromEntries(left.map(k=>[k,o[k]]))))} restants</p><small>Formats entiers, en dollars canadiens. Modifie le prix par format selon ton épicerie. « Déjà chez moi » enlève la ligne du coût. « Au panier » conserve son prix.</small></div>`+groups.map((g,i)=>{let ks=keys(o).filter(k=>db[k][4]==i);return ks.length?'<div class=box><h3>'+g+'</h3>'+ks.map(k=>{let [n,u,q]=db[k],m=packs(k,o[k]);return `<hr><div class=row><b>${n} · ${qty(o[k])} ${u}</b><b>${money(s.have[k]?0:m*price(k))}</b></div><div class=row><span>${m} × ${q} ${u} à <input aria-label="Prix ${n}" type=number min=0 step=.01 style="width:95px" value=${price(k)} onchange="if(this.value&&this.value>=0)s.prices['${k}']=+this.value;render()"> $</span><div class=row>${['have','got'].map((v,j)=>`<label><input type=checkbox ${s[v][k]?'checked':''} onchange="s.${v}['${k}']=this.checked;s.${j?'have':'got'}['${k}']=false;render()">${j?'Au panier':'Déjà chez moi'}</label>`).join('')}</div></div>`}).join('')+'</div>':''}).join('')}
+let old={}
+function render(){document.getElementById('undo')?.remove();if(previous)document.body.insertAdjacentHTML('beforeend','<button id=undo class=on style="position:fixed;bottom:14px;right:16px;z-index:9;box-shadow:0 4px 18px #0003" onclick="undo()">↶ Annuler</button>');
+let o=totals();for(let k in old)if(o[k]!=old[k])delete s.got[k];old=o
+let saved=true;try{localStorage.mijote2=JSON.stringify(s)}catch{saved=false}
+nav.innerHTML=['Explorer','Mon menu ('+s.menu.length+')','Épicerie'].map((v,i)=>btn(v,'tab='+i+';render();scrollTo(0,0)',tab==i?'on':'')).join('')
+budget.innerHTML=btn('Panier ≈ '+money(bill(o)),'tab=2;render()')
+app.innerHTML=`<div class=row><div><div class=tag>Ma semaine &nbsp; / &nbsp; ${sum(s.q)} soupers</div><h1>${['On mange quoi<i>?</i>','Mon menu<i>.</i>','Ma liste d’épicerie<i>.</i>'][tab]}</h1></div><select aria-label=Portions onchange="s.n=+this.value;render()">${Array.from({length:12},(_,i)=>'<option value='+(i+1)+' '+(s.n==i+1?'selected':'')+'>'+(i+1)+' personne'+(i?'s':'')+'</option>').join('')}</select></div>`+(tab==0?`<div class=layout>${side()}<section><div class=chips>${btn('Tout voir','p=-1;reset()',p<0&&!only?'on':'')}${P.map((n,i)=>s.q[i]?btn(n+'  '+count(i)+'/'+s.q[i],'p='+i+';reset()',p==i&&!only?'on':''):'').join('')}${btn('♥ Favoris','resetFav()',only?'on':'')}</div>${true?`<div class=chips><input id=search placeholder="Plat, pays, ingrédient…" oninput="query=this.value;limit=9;results()"><select aria-label=Base onchange="filter=+this.value;p=-1;only=false;render()"><option value=-1>Toutes les cuisines</option>${bases.map(([v],i)=>'<option value='+i+' '+(filter==i?'selected':'')+'>'+v+'</option>').join('')}</select><select aria-label=Tri onchange="sort=+this.value;results()">${['Sélection maison','Prix par portion','Les plus rapides','Ajout au panier','Ingrédients communs'].map((v,i)=>'<option value='+i+' '+(sort==i?'selected':'')+'>'+v+'</option>').join('')}</select></div><div class=chips>${btn('+ Ma recette','importer()')}${btn('Web · '+web.length+' liens','sources()')}${btn('Surprends-moi','randomPicks()')}${btn('Compléter ma semaine','fillWeek()','cta')}</div><div id=hits></div>`:'<h2>Ajoute ta première protéine avec +</h2>'}</section></div>`:!s.menu.length?'<p>Choisis ton premier souper pour commencer.</p>'+btn('Explorer','tab=0;render()','cta'):tab==1?`<div class="box row"><b>${s.menu.length} / ${sum(s.q)} soupers · ${money(sum(s.menu.map(id=>make(id).cost)))} en ingrédients utilisés</b>${btn('Mon épicerie →','tab=2;render()','cta')}</div><div class=grid>${s.menu.map(id=>card(make(id))).join('')}</div>${btn('Modifier mes choix','tab=0;render()')}`:shopping(o))+'<hr><small>Prix indicatifs en $ CA, sans promotions ni taxes. '+(saved?'Sauvegarde sur ce navigateur.':'Sauvegarde indisponible.')+' Recettes et visuels Mijoté générés par IA. Recettes non testées en cuisine. <a href="https://www.canada.ca/fr/sante-canada/services/conseils-generaux-salubrite/temperatures-securitaires-cuisson-interne.html" target=_blank>Cuisson · Santé Canada</a></small>'
+if(document.getElementById('hits')){document.getElementById('search').value=query;results()}}
+function resetFav(){only=!only;query='';filter=-1;limit=9;render()}
+render()
+if(location.protocol=='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
+</script></html>
