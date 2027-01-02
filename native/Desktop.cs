@@ -32,7 +32,7 @@ class Mijote:Form{
  Directory.CreateDirectory(path);string dll=Path.Combine(path,"WebView2Loader.dll");if(!File.Exists(dll)||!System.Linq.Enumerable.SequenceEqual(File.ReadAllBytes(dll),Boot.Read("loader")))File.WriteAllBytes(dll,Boot.Read("loader"));
  CoreWebView2Environment.SetLoaderDllFolderPath(path);
  env=await CoreWebView2Environment.CreateAsync(null,Path.Combine(path,"Profile"),null);
- app=Make();await Init(app,false);app.CoreWebView2.Navigate(home+"?mobile=13");toggle.Enabled=true;
+ app=Make();await Init(app,false);app.CoreWebView2.Navigate(home+"?mobile=14");toggle.Enabled=true;
  timer.Interval=450;timer.Tick+=async(a,b)=>{
  if(shop!=null||running||!app.CoreWebView2.Source.StartsWith(home))return;
  running=true;
@@ -67,7 +67,7 @@ class Mijote:Form{
  if(data!=null){
  var j=json.Deserialize<Request>(data);
  if(!System.Text.RegularExpressions.Regex.IsMatch(j.store,"^(iga-extra|iga-ca|metro|maxi|super-c|directory|walmart-canada)$"))return;
- url+=j.store=="directory"?"directory":j.store+"/s?k="+Uri.EscapeDataString(j.items[0].name);
+ url+=j.store=="directory"?"directory":j.store+"/storefront";
  initial=json.Serialize(j);
  }
  toggle.Enabled=false;app.Hide();shop=Make();

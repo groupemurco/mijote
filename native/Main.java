@@ -49,7 +49,7 @@ public class Main extends Activity {
  if(json!=null)try{
  JSONObject j=new JSONObject(json);String name=j.getString("store");
  if(!name.matches("iga-extra|iga-ca|walmart-canada|metro|maxi|super-c|directory"))return;
- url+=name.equals("directory")?"directory":name+"/s?k="+Uri.encode(j.getJSONArray("items").getJSONObject(0).getString("name"));
+ url+=name.equals("directory")?"directory":name+"/storefront";
  initial=j.toString();
  }catch(Exception e){return;}
  menu.setVisibility(View.GONE);toggle.setText("Retour à Mijoté · Arrêter");store=make(true);store.loadUrl(url);
@@ -72,7 +72,7 @@ public class Main extends Activity {
  setContentView(layout);homeCode=read("home.js");shopCode=read("shop.js");
  toggle=new Button(this);toggle.setText("Connexion Instacart");toggle.setBackgroundColor(0xff164732);toggle.setTextColor(0xffffffff);
  layout.addView(toggle,new LinearLayout.LayoutParams(-1,-2));toggle.setOnClickListener(v->{if(store==null)open(null);else closeShop();});
- menu=make(false);menu.loadUrl(home+"?mobile=13");
+ menu=make(false);menu.loadUrl(home+"?mobile=14");
  }
 }
 

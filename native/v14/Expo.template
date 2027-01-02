@@ -1,0 +1,29 @@
+import React,{useRef,useState} from 'react'
+import {View,Text,Pressable,Platform,StatusBar,SafeAreaView} from 'react-native'
+import {WebView} from 'react-native-webview'
+const h=React.createElement,home='https://groupemurco.github.io/mijote/',site='https://www.instacart.ca/'
+const engine=ENGINE_CODE
+const bridge=BRIDGE_CODE
+const button=(label,onPress)=>h(Pressable,{onPress,style:{padding:14,backgroundColor:'#164732'}},h(Text,{style:{color:'#fff',textAlign:'center',fontWeight:'bold'}},label))
+export default function App(){
+ const [shop,setShop]=useState(null),seed=useRef(null),pending=useRef(false),ref=useRef(null)
+ function close(){pending.current=false;seed.current=null;setShop(null)}
+ function start(e){
+  if(pending.current||!e.nativeEvent.url.startsWith(home))return
+  let job
+  try{job=JSON.parse(e.nativeEvent.data)}catch{return}
+  if(!['super-c','iga-ca','iga-extra','metro','maxi','walmart-canada','directory'].includes(job.store)||!Array.isArray(job.items)||!job.items.length||job.items.length>200)return
+  pending.current=true;seed.current=job
+  setShop({uri:site+'store/'+job.store+(job.store==='directory'?'':'/storefront')})
+ }
+ function inject(e){
+  if(!ref.current||!e.nativeEvent.url.startsWith(site))return
+  const code=engine.replace('INITIAL',()=>JSON.stringify(seed.current))
+  seed.current=null;ref.current.injectJavaScript(code+';true;')
+ }
+ if(Platform.OS==='web')return h(Text,null,'Choisis My Device et ouvre le code QR dans Expo Go.')
+ return h(SafeAreaView,{style:{flex:1,paddingTop:StatusBar.currentHeight||0}},
+ shop?button('Retour à Mijoté · Arrêter',close):button('Connexion Instacart',()=>{pending.current=true;setShop({uri:site+'store/'})}),
+ h(View,{style:{flex:shop?0:1,height:shop?0:undefined,overflow:'hidden'}},h(WebView,{source:{uri:home+'?mobile=14'},onMessage:start,injectedJavaScript:bridge+';true;',onShouldStartLoadWithRequest:r=>r.url.startsWith(home)})),
+ shop&&h(WebView,{ref,source:shop,onLoadEnd:inject,onShouldStartLoadWithRequest:r=>r.url.startsWith(site),setSupportMultipleWindows:true}))
+}

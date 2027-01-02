@@ -1,0 +1,121 @@
+(async()=>{
+if(location.origin!=='https://www.instacart.ca'||window.__mijote14)return
+window.__mijote14=true
+MATCHER
+const key='mijote.job.14',seed=INITIAL
+let job=seed||JSON.parse(sessionStorage.getItem(key)||'null')
+if(!job||Date.now()-job.created>3600000||!Array.isArray(job.items)||!job.items.length||job.items.length>200||job.items.some(i=>!i.name||!(i.quantity>0&&i.quantity<=50000)))return
+if(seed)Object.assign(job,{phase:'check',queue:[],attempted:[],i:0,review:[]})
+const save=()=>sessionStorage.setItem(key,JSON.stringify(job))
+save()
+const wait=ms=>new Promise(r=>setTimeout(r,ms))
+const box=document.createElement('section')
+box.style.cssText='position:fixed;z-index:2147483647;bottom:8px;left:3%;width:94%;max-height:36vh;overflow:auto;color:white;background:#164732;border-radius:16px;padding:14px;box-sizing:border-box;font:16px system-ui;white-space:pre-line'
+document.body.append(box)
+const say=s=>box.textContent=s
+function button(title,fn){let b=document.createElement('button');b.textContent=title;b.style.cssText='color:#164732;background:#fff;border-radius:10px;padding:10px;margin:6px';b.onclick=e=>{if(e.isTrusted)fn()};box.append(b)}
+const path=()=>location.pathname.replace(/\/$/,'')
+const root=()=>'/store/'+job.store
+const query=()=>job.queue[job.i]?.name.toLowerCase().replaceAll('œ','oe')
+const jump=()=>{save();location.replace(root()+(job.phase==='search'?'/s?k='+encodeURIComponent(query()):'/storefront'))}
+const retry=why=>{say(why+'\n');button('Reprendre chez '+job.store,jump)}
+const visible=b=>b.isConnected&&b.getClientRects().length>0
+const buttons=(d=document)=>[...d.querySelectorAll('button[aria-label]')].filter(b=>visible(b)&&!b.disabled)
+const basket=()=>[...document.querySelectorAll("button[aria-label]")].find(b=>visible(b)&&/^Afficher le panier/i.test(b.ariaLabel))
+const until=async(fn,count=50)=>{for(let i=0;i<count;i++){let v=fn();if(v)return v;await wait(300)}}
+const valid=()=>path()===root()+'/s'&&norm(new URL(location.href).searchParams.get('k'))===norm(query())
+const next=async()=>{job.i++;if(job.i>=job.queue.length)job.phase='verify';await wait(650);jump()}
+try{
+if(job.store==='directory'){
+ let timer=setInterval(()=>{
+ let m=path().match(/^\/store\/([a-z0-9-]+)\/storefront$/)
+ if(!m){say('Choisis ton épicerie dans Instacart.');return}
+ if(box.querySelector('button')?.textContent.endsWith(' '+m[1]))return
+ say('');button('Remplir le panier · '+m[1],()=>{clearInterval(timer);job.store=m[1];save();location.reload()})
+ },500);return
+}
+if(!/^[a-z0-9-]+$/.test(job.store))return
+if(job.phase==='search'){
+ if(!valid())return retry('Vérifie la connexion et le magasin. Aucun ajout sur cette page.')
+ const item=job.queue[job.i]
+ say('Mijoté · '+(job.i+1)+' / '+job.queue.length+' · '+item.name)
+ if(job.attempted.includes(item.name))return next()
+ const products=()=>buttons().filter(b=>/^Ajouter [\d,.]+ (kg|u) /.test(b.ariaLabel))
+ await until(()=>products().length||/aucun résultat/i.test(document.body.innerText))
+ await wait(650)
+ if(!valid()||!basket())return retry('Connecte-toi à Instacart et vérifie ton adresse. Utilise le site en français.')
+ const cards=products().map(b=>{
+ const [,measure,name]=b.ariaLabel.match(/^Ajouter [\d,.]+ (kg|u) (.*)$/)
+ const card=b.closest('[role=group],li')
+ const info=(card?.innerText||'')+' '+[...(card?.querySelectorAll('[aria-label]')||[])].map(x=>x.ariaLabel).join(' ')
+ const price=((card?.querySelector?.('[aria-label*="Prix actuel"]')?.ariaLabel||'')+' '+info).match(/Prix actuel\s*:\s*(\d+[,.]\d+)/i)?.[1]
+ return {b,name,measure,info,price}
+ })
+ let choice=choose(item,cards)
+ job.attempted.push(item.name);save()
+ if(choice&&choice.b.isConnected&&valid()){
+ choice.b.click()
+ await wait(1500)
+ }
+ return next()
+}
+if(path()!==root()+'/storefront')return retry('Confirme ta connexion et ton magasin.')
+say(job.phase==='check'?'Vérification du panier existant…':'Vérification des formats et des quantités…')
+const cart=await until(basket)
+if(!cart)return retry('Ouvre une session, vérifie ton adresse et sélectionne le français.')
+await wait(1000)
+if(path()!==root()+'/storefront')return retry('Le magasin a changé.')
+const findDialog=()=>[...document.querySelectorAll('[role=dialog],aside,[aria-modal=true]')].find(d=>visible(d)&&/Panier personnel|Sous-total des articles|panier est vide/i.test(d.innerText))
+if(!findDialog()&&!basket()?.disabled)basket()?.click()
+const d=await until(findDialog,cart.disabled?2:30)
+const empty=/panier est vide/i.test(d?.innerText||'')||/articles dans le panier\s*:\s*0\b|\b0 articles? uniques?/i.test(basket()?.ariaLabel||cart.ariaLabel)
+const list=()=>buttons(d).filter(b=>/^Incrémenter la quantité de /.test(b.ariaLabel))
+if(d&&!empty)await until(()=>list().length,20)
+if(!empty&&(!d||!list().length))return retry('Détail du panier inaccessible. Aucun nouvel ajout.')
+await wait(750)
+function rows(){
+ if(!d)return []
+ return list().map(b=>{
+ const name=b.ariaLabel.slice('Incrémenter la quantité de '.length)
+ let p=b.parentElement
+ while(p&&p!==d){
+ let m=p.innerText.match(/Quantité\s*:\s*([\d.,]+)\s*(u|kg)/i)
+ if(m&&p.innerText.includes(name)&&p.querySelectorAll('button[aria-label^="Incrémenter"]').length===1)return {b,name,qty:parseFloat(m[1].replace(',','.')),unit:m[2],info:p.innerText.split('\n')[0]}
+ p=p.parentElement
+ }
+ return {name,qty:0,info:''}
+ })
+}
+const current=rows()
+const count=Number((basket()?.ariaLabel||cart.ariaLabel).match(/articles dans le panier\s*:\s*(\d+)/i)?.[1])
+if((!empty&&!current.length)||count>current.length)return retry('Le panier est incomplet à l’écran. Vérifie les articles avant de reprendre.')
+let missing=[],issues=[],ok=[],used=new Set()
+for(const item of job.items){
+ let matches=current.filter(r=>compatible(item,r.name))
+ if(!matches.length){missing.push(item);continue}
+ if(matches.some(r=>used.has(r.name)||!r.qty||!size(item,r.info,r.unit))){issues.push(item.name+' · format à vérifier');continue}
+ matches.forEach(r=>used.add(r.name))
+ let have=matches.reduce((n,r)=>n+r.qty*size(item,r.info,r.unit),0)
+ let row=matches[0],amount=size(item,row.info,row.unit)
+ for(let i=0;job.phase!=='final'&&have+.00001<item.quantity&&i<14;i++){
+ if(!d.isConnected||!visible(row.b)||path()!==root()+'/storefront'||row.qty>=(row.unit==='kg'?4:14)||item.quantity/amount>(row.unit==='kg'?4:14))break
+ say('Ajustement · '+item.name)
+ row.b.click();await wait(1050)
+ const updated=rows().find(r=>r.name===row.name)
+ if(!updated||updated.qty<=row.qty)break
+ have+=(updated.qty-row.qty)*amount;row=updated
+ }
+ if(have+.00001<item.quantity)issues.push(item.name+' · quantité insuffisante')
+ else ok.push(item.name)
+}
+if(job.phase==='check'&&missing.length){
+ job.queue=missing;job.phase='search';job.i=0;return jump()
+}
+if(job.phase!=='final'&&d){
+ job.phase='final';save();await wait(850);location.reload();return
+}
+sessionStorage.removeItem(key)
+say('Mijoté · '+ok.length+' / '+job.items.length+' ingrédients reconnus\n'+[...issues,...missing.map(x=>x.name+' · introuvable')].join('\n')+'\nVérifie les formats, substitutions et allergènes. Aucun paiement effectué.\n')
+button('Masquer',()=>box.remove())
+}catch(e){retry('Transfert interrompu. Contrôle ton panier avant de reprendre.')}
+})()
