@@ -11,7 +11,8 @@ import java.util.*;
 public class Main extends Activity {
  final String home="https://groupemurco.github.io/mijote/",site="https://www.instacart.ca/";
  LinearLayout layout;
- WebView menu,store;
+ WebView menu,store,connected;
+ boolean loginOnly;
  Button toggle;
  String initial=null,homeCode,shopCode;
  boolean foreground;
@@ -40,7 +41,7 @@ public class Main extends Activity {
  layout.addView(w,new LinearLayout.LayoutParams(-1,0,1));return w;
  }
  void closeShop(){
- if(store!=null){WebView v=store;store=null;layout.removeView(v);v.stopLoading();v.destroy();}
+ if(store!=null){WebView v=store;store=null;CookieManager.getInstance().flush();if(loginOnly){connected=v;v.setVisibility(View.GONE);}else{layout.removeView(v);v.stopLoading();v.destroy();}}
  initial=null;menu.setVisibility(View.VISIBLE);toggle.setText("Connexion Instacart");
  }
  void open(String json){
@@ -52,7 +53,7 @@ public class Main extends Activity {
  url+=name.equals("directory")?"directory":name+"/storefront";
  initial=j.toString();
  }catch(Exception e){return;}
- menu.setVisibility(View.GONE);toggle.setText("Retour à Mijoté · Arrêter");store=make(true);store.loadUrl(url);
+ menu.setVisibility(View.GONE);loginOnly=json==null;toggle.setText(loginOnly?"Retour après connexion":"Retour à Mijoté · Arrêter");store=connected==null?make(true):connected;connected=null;store.setVisibility(View.VISIBLE);store.loadUrl(url);
  }
  Runnable poll=new Runnable(){public void run(){
  if(!foreground)return;
@@ -72,7 +73,7 @@ public class Main extends Activity {
  setContentView(layout);homeCode=read("home.js");shopCode=read("shop.js");
  toggle=new Button(this);toggle.setText("Connexion Instacart");toggle.setBackgroundColor(0xff164732);toggle.setTextColor(0xffffffff);
  layout.addView(toggle,new LinearLayout.LayoutParams(-1,-2));toggle.setOnClickListener(v->{if(store==null)open(null);else closeShop();});
- menu=make(false);menu.loadUrl(home+"?mobile=14");
+ menu=make(false);menu.loadUrl(home+"?mobile=15");
  }
 }
 
